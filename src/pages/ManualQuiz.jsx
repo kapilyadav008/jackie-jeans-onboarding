@@ -158,11 +158,10 @@ export default function ManualQuiz() {
                 <motion.button
                   key={option.value}
                   onClick={() => handleRadioChange(option.value)}
-                  className={`w-full p-4 rounded-xl border-2 text-left font-medium transition-all ${
-                    answers[currentQuestion.id] === option.value
+                  className={`w-full p-4 rounded-xl border-2 text-left font-medium transition-all ${answers[currentQuestion.id] === option.value
                       ? 'border-black bg-black text-white'
                       : 'border-gray-200 bg-white hover:border-gray-400'
-                  }`}
+                    }`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -182,12 +181,14 @@ export default function ManualQuiz() {
     if (brandStep === 'select') {
       return (
         <QuestionCard title="Which brands do you prefer?" error={error}>
-          <MultiSelect
-            options={brands}
-            selected={selectedBrands}
-            onChange={setSelectedBrands}
-            maxColumns={2}
-          />
+          <div className="max-h-[420px] overflow-y-auto pr-2">
+            <MultiSelect
+              options={brands}
+              selected={selectedBrands}
+              onChange={setSelectedBrands}
+              maxColumns={2}
+            />
+          </div>
         </QuestionCard>
       )
     }
@@ -229,11 +230,10 @@ export default function ManualQuiz() {
             <motion.button
               key={option}
               onClick={() => updateAnswer('frustration', option)}
-              className={`w-full p-4 rounded-xl border-2 text-left font-medium transition-all ${
-                answers.frustration === option
+              className={`w-full p-4 rounded-xl border-2 text-left font-medium transition-all ${answers.frustration === option
                   ? 'border-black bg-black text-white'
                   : 'border-gray-200 bg-white hover:border-gray-400'
-              }`}
+                }`}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
